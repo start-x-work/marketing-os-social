@@ -29,6 +29,7 @@ describe("analyzeCalendar", () => {
     expect(result.byPlatform.threads).toBe(1);
     expect(result.promoRatio).toBeCloseTo(2 / 3);
     expect(result.warnings.length).toBeGreaterThan(0);
+    expect(result).not.toHaveProperty("cadenceIssues");
   });
 
   it("passes a calendar within 1/10 promo rule", () => {

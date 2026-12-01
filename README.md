@@ -17,7 +17,7 @@ npx @start-x-work/mos-social post evaluate "Your post text" --platform x --forma
 
 - Post evaluation: `mos-social post evaluate "<text>" [--platform x|threads|instagram]`
 - Calendar diagnosis: `mos-social calendar analyze '<json array>'`
-- Account audit: `mos-social account audit <handle> [--platform manual]`
+- Account audit: `mos-social account audit <handle>`（v0.1 は手元のデータが必要。データが無いと診断せず終了コード 1）
 
 All commands support `--format json|table|markdown`, `--model gemini|openai|anthropic`, and `--quiet`.
 

@@ -1,24 +1,12 @@
-import {
-  auditAccount,
-  ManualDataPlatform,
-} from "@start-x-work/marketing-os-social-core";
-import { jsonError, readJson } from "../../_shared";
+import { CliError } from "@start-x-work/marketing-os-social-core";
+import { jsonError } from "../../_shared";
 
-interface AuditBody {
-  handle?: string;
-  platform?: string;
-}
-
-export const onRequestPost: PagesFunction = async ({ request }) => {
+export const onRequestPost: PagesFunction = async () => {
   try {
-    const body = await readJson<AuditBody>(request);
-    const handle = body.handle?.trim();
-    if (!handle) {
-      throw new Error("handle is required");
-    }
-    const platform = new ManualDataPlatform("");
-    const result = await auditAccount(platform, handle);
-    return Response.json(result);
+    throw new CliError(
+      "読み取れるデータがありません。`--data <ファイル>` で渡してください（F-30 で対応）",
+      "E_NO_DATA",
+    );
   } catch (error) {
     return jsonError(error, "Account audit failed");
   }

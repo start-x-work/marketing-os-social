@@ -17,7 +17,6 @@ export interface CalendarAnalysisResult {
   totalPosts: number;
   byPlatform: Record<string, number>;
   promoRatio: number;
-  cadenceIssues: string[];
   warnings: string[];
 }
 

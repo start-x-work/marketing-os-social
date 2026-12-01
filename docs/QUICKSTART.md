@@ -15,7 +15,7 @@ npx @start-x-work/mos-social calendar analyze \
   '[{"date":"2026-06-01","platform":"x","text":"Tips","type":"value"}]' \
   --format json
 
-# アカウント診断（読み取り専用・manual）
+# アカウント診断（v0.1 は手元のデータが必要。データが無いと終了コード 1 で、診断は出ない）
 npx @start-x-work/mos-social account audit example --format json
 ```
 

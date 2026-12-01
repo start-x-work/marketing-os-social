@@ -1,5 +1,5 @@
 /**
- * Public API for @start-x-work/marketing-os-social-core v0.1+
+ * Public API for @start-x-work/marketing-os-social-core v0.2+
  */
 export {
   AIError,

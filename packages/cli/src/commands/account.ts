@@ -1,18 +1,10 @@
-import {
-  auditAccount,
-  CliError,
-  ManualDataPlatform,
-} from "@start-x-work/marketing-os-social-core";
+import { CliError } from "@start-x-work/marketing-os-social-core";
 import { defineCommand } from "citty";
 import { runSafely } from "../errors";
-import { render } from "../output/render";
-import {
-  formatArg,
-  parsePlatform,
-  parseQuiet,
-  platformArg,
-  quietArg,
-} from "../shared";
+import { formatArg, platformArg, quietArg } from "../shared";
+
+const NO_DATA =
+  "読み取れるデータがありません。`--data <ファイル>` で渡してください（F-30 で対応）";
 
 export default defineCommand({
   meta: {
@@ -23,13 +15,18 @@ export default defineCommand({
     audit: defineCommand({
       meta: {
         name: "audit",
-        description: "Audit account profile (read-only)",
+        description:
+          "Audit account profile (read-only). v0.1 は手元のデータが必要",
       },
       args: {
         handle: {
           type: "positional",
           required: true,
           description: "Account handle to audit",
+        },
+        data: {
+          type: "string",
+          description: "Local export file (readable in F-30)",
         },
         platform: {
           ...platformArg,
@@ -38,21 +35,9 @@ export default defineCommand({
         format: formatArg,
         quiet: quietArg,
       },
-      async run({ args }) {
+      async run() {
         await runSafely(async () => {
-          const platformName = parsePlatform(args.platform);
-          const handle = String(args.handle);
-
-          if (platformName !== "manual") {
-            throw new CliError(
-              `Platform "${platformName}" is not yet supported. Use --platform manual for v0.1.`,
-              "E_INPUT",
-            );
-          }
-
-          const platform = new ManualDataPlatform("");
-          const result = await auditAccount(platform, handle);
-          render(result, args.format, { quiet: parseQuiet(args.quiet) });
+          throw new CliError(NO_DATA, "E_NO_DATA");
         });
       },
     }),

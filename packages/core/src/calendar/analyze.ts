@@ -14,7 +14,6 @@ export interface CalendarAnalysis {
   totalPosts: number;
   byPlatform: Record<string, number>;
   promoRatio: number;
-  cadenceIssues: string[];
   warnings: string[];
 }
 
@@ -30,7 +29,6 @@ export function analyzeCalendar(posts: PlannedPost[]): CalendarAnalysis {
     totalPosts: posts.length,
     byPlatform,
     promoRatio: promo.ratio,
-    cadenceIssues: [],
     warnings: promo.warnings,
   };
 }

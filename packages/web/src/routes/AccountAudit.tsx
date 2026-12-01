@@ -15,7 +15,7 @@ export function AccountAudit() {
       <FeatureHeader
         eyebrow="Account"
         title="アカウントを診断"
-        description="プロフィール bio とリンクの基本チェック（manual プラットフォーム / 読み取り専用）。"
+        description="v0.1 は手元のデータが必要です。この画面では診断しません。CLI の --data は F-30 で読めるようになります。"
       />
       <Card className="mb-8">
         <form
