@@ -68,7 +68,9 @@ export function CalendarAnalyze() {
               {analyze.data.totalPosts}
             </p>
             <p className="mt-4 text-sm text-slate-muted">
-              Promo ratio: {(analyze.data.promoRatio * 100).toFixed(0)}%
+              {analyze.data.promoRatio === null
+                ? "規則 · 投稿が無いので比率は計算できません。"
+                : `規則 · 販促投稿 ${(analyze.data.promoRatio * 100).toFixed(0)}%`}
             </p>
           </Card>
           <IssueList items={analyze.data.warnings} />

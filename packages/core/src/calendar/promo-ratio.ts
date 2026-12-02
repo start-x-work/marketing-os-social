@@ -1,20 +1,26 @@
 export interface PromoRatioCheck {
-  ratio: number;
+  ratio: number | null;
+  count: number | null;
+  total: number;
+  note: string;
   warnings: string[];
 }
 
 export function checkPromoRatio(posts: { type: string }[]): PromoRatioCheck {
-  if (posts.length === 0) return { ratio: 0, warnings: [] };
+  if (posts.length === 0) {
+    return {
+      ratio: null,
+      count: null,
+      total: 0,
+      note: "投稿が無いので比率は計算できません。",
+      warnings: [],
+    };
+  }
 
   const promoCount = posts.filter((p) => p.type === "promotional").length;
   const ratio = promoCount / posts.length;
-  const warnings: string[] = [];
+  const note = `販促投稿は ${promoCount} / ${posts.length} 件です。`;
+  const warnings = ratio > 0.1 ? [note] : [];
 
-  if (ratio > 0.1) {
-    warnings.push(
-      `販促投稿の比率が ${(ratio * 100).toFixed(0)}% です。1/10ルール(10%以下)を超えています。価値提供型の投稿を増やすことを検討してください。`,
-    );
-  }
-
-  return { ratio, warnings };
+  return { ratio, count: promoCount, total: posts.length, note, warnings };
 }

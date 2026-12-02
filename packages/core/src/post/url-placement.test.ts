@@ -2,24 +2,22 @@ import { describe, expect, it } from "vitest";
 import { checkUrlPlacement } from "./url-placement";
 
 describe("checkUrlPlacement", () => {
-  it("warns when URL is in body on X", () => {
+  it("counts a URL in the body on X", () => {
     const result = checkUrlPlacement("Check out https://example.com/lp", "x");
-    expect(result.score).toBe(40);
-    expect(result.warnings.length).toBeGreaterThan(0);
+    expect(result.count).toBe(1);
+    expect(result.note).toContain("1件");
   });
 
-  it("passes when no URL in body", () => {
+  it("counts zero when the body has no URL", () => {
     const result = checkUrlPlacement("Value-first post without links", "x");
-    expect(result.score).toBe(100);
-    expect(result.warnings).toHaveLength(0);
+    expect(result.count).toBe(0);
   });
 
-  it("does not penalize URLs on platforms without body penalty", () => {
+  it("still counts URLs on other platforms", () => {
     const result = checkUrlPlacement(
       "Read more at https://example.com",
       "note",
     );
-    expect(result.score).toBe(100);
-    expect(result.warnings).toHaveLength(0);
+    expect(result.count).toBe(1);
   });
 });

@@ -28,6 +28,13 @@ describe("analyzeCalendar", () => {
     expect(result.byPlatform.x).toBe(2);
     expect(result.byPlatform.threads).toBe(1);
     expect(result.promoRatio).toBeCloseTo(2 / 3);
+    expect(result.points).toEqual([
+      {
+        aspect: "promo-ratio",
+        note: "販促投稿は 2 / 3 件です。",
+        source: "rule",
+      },
+    ]);
     expect(result.warnings.length).toBeGreaterThan(0);
     expect(result).not.toHaveProperty("cadenceIssues");
   });

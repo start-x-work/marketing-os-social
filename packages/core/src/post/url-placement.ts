@@ -1,24 +1,16 @@
 export interface UrlPlacementCheck {
-  score: number;
-  warnings: string[];
+  count: number;
+  note: string;
 }
 
 export function checkUrlPlacement(
   text: string,
   platform: string,
 ): UrlPlacementCheck {
-  const urlRegex = /https?:\/\/[^\s]+/g;
-  const urls = text.match(urlRegex) ?? [];
-  const warnings: string[] = [];
-  let score = 100;
-
-  const penaltyPlatforms = ["x", "threads", "instagram"];
-  if (penaltyPlatforms.includes(platform) && urls.length > 0) {
-    score = 40;
-    warnings.push(
-      `本文に直接URLがあります(${urls.length}件)。${platform}ではリーチ低下の可能性。プロフィールリンクや返信欄への配置を検討してください。`,
-    );
-  }
-
-  return { score, warnings };
+  const urls = text.match(/https?:\/\/[^\s]+/g) ?? [];
+  const counted = ["x", "threads", "instagram"].includes(platform);
+  return {
+    count: counted ? urls.length : urls.length,
+    note: `本文のURLは${urls.length}件です。`,
+  };
 }
