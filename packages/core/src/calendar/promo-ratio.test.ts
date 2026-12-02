@@ -20,9 +20,10 @@ describe("checkPromoRatio", () => {
     expect(result.warnings).toHaveLength(0);
   });
 
-  it("returns zero ratio for empty calendar", () => {
+  it("does not use 0 when the calendar is empty", () => {
     const result = checkPromoRatio([]);
-    expect(result.ratio).toBe(0);
+    expect(result.ratio).toBeNull();
+    expect(result.count).toBeNull();
     expect(result.warnings).toHaveLength(0);
   });
 });

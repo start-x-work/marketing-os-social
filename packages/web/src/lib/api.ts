@@ -3,20 +3,16 @@ import { aiKeysForModel, loadAiKeys } from "./ai-settings";
 export interface PostEvalResult {
   text: string;
   platform: string;
-  scores: {
-    hook: number;
-    clarity: number;
-    engagement: number;
-    urlPlacement: number;
-  };
-  warnings: string[];
+  points: Array<{ aspect: string; note: string; source: "ai" | "rule" }>;
+  missing: string[];
   feedback: string[];
 }
 
 export interface CalendarAnalysisResult {
   totalPosts: number;
   byPlatform: Record<string, number>;
-  promoRatio: number;
+  promoRatio: number | null;
+  points: Array<{ aspect: string; note: string; source: "rule" }>;
   warnings: string[];
 }
 

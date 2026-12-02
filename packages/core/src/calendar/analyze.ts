@@ -13,7 +13,8 @@ export type PlannedPost = z.infer<typeof PlannedPostSchema>;
 export interface CalendarAnalysis {
   totalPosts: number;
   byPlatform: Record<string, number>;
-  promoRatio: number;
+  promoRatio: number | null;
+  points: Array<{ aspect: "promo-ratio"; note: string; source: "rule" }>;
   warnings: string[];
 }
 
@@ -29,6 +30,7 @@ export function analyzeCalendar(posts: PlannedPost[]): CalendarAnalysis {
     totalPosts: posts.length,
     byPlatform,
     promoRatio: promo.ratio,
+    points: [{ aspect: "promo-ratio", note: promo.note, source: "rule" }],
     warnings: promo.warnings,
   };
 }

@@ -2,16 +2,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { FeatureHeader } from "../components/FeatureHeader";
 import { FeedbackList } from "../components/IssueList";
-import { ScoreCard } from "../components/ScoreCard";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { Textarea } from "../components/ui/Textarea";
 import { evaluatePost } from "../lib/api";
-
-function averageScore(scores: Record<string, number>): number {
-  const values = Object.values(scores);
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
-}
 
 export function PostEvaluate() {
   const [text, setText] = useState("Marketing-OS で意思決定を構造化する。");
@@ -25,7 +19,7 @@ export function PostEvaluate() {
       <FeatureHeader
         eyebrow="Post"
         title="投稿を評価"
-        description="Content OS 知見（URL 配置）と AI 評価で改善点を把握します。新しい投稿文の生成は行いません。"
+        description="AI の確かめる点と、規則で数えた URL の件数を分けて出します。点数は付けません。新しい投稿文の生成は行いません。"
       />
       <Card className="mb-8">
         <form
@@ -65,12 +59,31 @@ export function PostEvaluate() {
       )}
       {evaluate.data && (
         <div className="space-y-6">
-          <ScoreCard
-            label="Overall"
-            score={averageScore(evaluate.data.scores)}
-          />
-          {evaluate.data.warnings.length > 0 && (
-            <FeedbackList items={evaluate.data.warnings} />
+          <Card>
+            <h2 className="text-xl font-light text-slate">確かめる点</h2>
+            <ul className="mt-5 space-y-3">
+              {evaluate.data.points.map((point) => (
+                <li
+                  key={`${point.source}-${point.aspect}`}
+                  className="rounded-2xl border border-border px-4 py-3"
+                >
+                  <p className="text-sm text-slate-muted">
+                    {point.aspect} · {point.source === "rule" ? "規則" : "AI"}
+                  </p>
+                  <p className="mt-1 text-slate">{point.note}</p>
+                </li>
+              ))}
+            </ul>
+          </Card>
+          {evaluate.data.missing.length > 0 && (
+            <Card>
+              <h2 className="text-xl font-light text-slate">
+                AI が返しませんでした
+              </h2>
+              <p className="mt-3 text-slate">
+                {evaluate.data.missing.join(", ")}
+              </p>
+            </Card>
           )}
           <FeedbackList items={evaluate.data.feedback} />
         </div>
