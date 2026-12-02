@@ -12,7 +12,10 @@ export function jsonError(
 ): Response {
   const message = error instanceof Error ? error.message : fallback;
   const status =
-    error instanceof CliError && error.code === "E_INPUT" ? 400 : 500;
+    error instanceof CliError &&
+    (error.code === "E_INPUT" || error.code === "E_NO_DATA")
+      ? 400
+      : 500;
   return Response.json({ error: message }, { status });
 }
 
