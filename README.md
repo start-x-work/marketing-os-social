@@ -17,7 +17,8 @@ npx @start-x-work/mos-social post evaluate "Your post text" --platform x --forma
 
 - Post evaluation: `mos-social post evaluate "<text>" [--platform x|threads|instagram]`
 - Calendar diagnosis: `mos-social calendar analyze '<json array>'`
-- Account audit: `mos-social account audit <handle>`（v0.1 は手元のデータが必要。データが無いと診断せず終了コード 1）
+- Account audit: `mos-social account audit <handle> --data <file>`（見本は `examples/social-data.example.json` と `examples/social-data.example.csv`）。データが無いと診断せず終了コード 1。X・Instagram・Threads の公式の書き出しは、見本の JSON か CSV に写してから渡す。
+- Bluesky の公開の読み取り口: `mos-social account audit <handle> --platform bluesky`（鍵は要らない。読み取りだけ）
 
 All commands support `--format json|table|markdown`, `--model gemini|openai|anthropic`, and `--quiet`.
 

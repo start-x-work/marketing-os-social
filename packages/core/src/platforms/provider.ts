@@ -20,6 +20,13 @@ export interface Engagement {
   impressions?: number;
 }
 
+export interface AccountSource {
+  kind: "file" | "bluesky-public-api";
+  location: string;
+  exportedOn: string | null;
+  count: number | null;
+}
+
 /** Read-only social platform. Write methods are intentionally omitted. */
 export interface SocialPlatform {
   /** Fetch profile (read-only) */
@@ -28,4 +35,6 @@ export interface SocialPlatform {
   getPosts(handle: string, limit?: number): Promise<Post[]>;
   /** Fetch engagement (read-only) */
   getEngagement(postId: string): Promise<Engagement>;
+  /** Where the profile and posts were read from, when the platform knows. */
+  describeSource?(): AccountSource;
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- `account audit --data <file>` reads `mos-social/data/v1` JSON or the documented CSV. Unknown files stop instead of being guessed. The audit names the file, the export date, and the post count. Reading a file does not use the network.
+- `account audit --platform bluesky` reads the public Bluesky API with GET only. A rate limit stops the command. X, Instagram, and Threads exports are not guessed: copy them into the documented JSON or CSV first.
+- Missing reaction counts stay null. They are not filled with 0.
+
 ## 0.3.0
 
 - Post evaluation no longer returns numeric scores. AI aspects are points to check. Omitted aspects are listed in `missing` and are not filled with 0.

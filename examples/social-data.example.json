@@ -1,0 +1,18 @@
+{
+  "schema": "mos-social/data/v1",
+  "exportedOn": "2026-12-01",
+  "handle": "example",
+  "platform": "manual",
+  "bio": "見本の自己紹介",
+  "links": ["https://example.com"],
+  "posts": [
+    {
+      "id": "example-1",
+      "text": "見本の投稿",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 0
+    }
+  ]
+}
