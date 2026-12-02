@@ -23,13 +23,16 @@ export {
   PlannedPostSchema,
 } from "./calendar/analyze";
 export { checkPromoRatio, type PromoRatioCheck } from "./calendar/promo-ratio";
+export { BlueskyPlatform } from "./platforms/bluesky";
 export { ManualDataPlatform } from "./platforms/manual";
 export type {
+  AccountSource,
   Engagement,
   Post,
   Profile,
   SocialPlatform,
 } from "./platforms/provider";
+export { readSocialData, SOCIAL_DATA_SCHEMA } from "./platforms/read-data";
 export {
   evaluatePost,
   type PostEval,

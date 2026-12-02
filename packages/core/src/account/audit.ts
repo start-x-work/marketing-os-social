@@ -1,4 +1,8 @@
-import type { Profile, SocialPlatform } from "../platforms/provider";
+import type {
+  AccountSource,
+  Profile,
+  SocialPlatform,
+} from "../platforms/provider";
 
 export interface AccountCheck {
   id: string;
@@ -12,6 +16,7 @@ export interface AccountAudit {
   platform: string;
   checks: AccountCheck[];
   recommendations: string[];
+  source?: AccountSource;
 }
 
 function checkBio(profile: Profile): AccountCheck {
@@ -42,11 +47,13 @@ export async function auditAccount(
 ): Promise<AccountAudit> {
   const profile = await platform.getProfile(handle);
   const checks = [checkBio(profile), checkProfileLink(profile)];
+  const source = platform.describeSource?.();
 
   return {
     handle,
     platform: profile.platform,
     checks,
     recommendations: checks.filter((c) => !c.passed).map((c) => c.detail),
+    ...(source ? { source } : {}),
   };
 }
